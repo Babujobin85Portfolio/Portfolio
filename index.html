@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jobin Babu | IT Support & Technical Support Engineer</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-dark: #0f172a;
+            --secondary-dark: #1e293b;
+            --accent-blue: #2563eb;
+            --accent-hover: #1d4ed8;
+            --text-main: #334155;
+            --bg-light: #f8fafc;
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-light);
+            scroll-behavior: smooth;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: rgba(15, 23, 42, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+        .navbar-brand {
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+        .nav-link {
+            color: #cbd5e1 !important;
+            font-weight: 500;
+            padding: 0.5rem 1rem !important;
+            transition: color 0.2s ease-in-out;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #60a5fa !important;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            padding: 150px 0 90px 0;
+            position: relative;
+        }
+
+        /* Profile Image Styling */
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .profile-img:hover {
+            transform: scale(1.05);
+            border-color: var(--accent-blue);
+        }
+
+        /* Recruiter Status Badge */
+        .status-badge {
+            background-color: #10b981;
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 1.2rem;
+        }
+        .status-pulse {
+            width: 8px;
+            height: 8px;
+            background-color: #ffffff;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.95); opacity: 1; }
+            50% { transform: scale(1.4); opacity: 0.4; }
+            100% { transform: scale(0.95); opacity: 1; }
+        }
+
+        /* Cards */
+        .card-custom {
+            border: none;
+            border-radius: 16px;
+            background: #ffffff;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+        }
+        .card-custom:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Skill Pills */
+        .skill-pill {
+            background-color: #eff6ff;
+            color: #1e40af;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 30px;
+            margin: 4px;
+            display: inline-block;
+            font-size: 0.88rem;
+            border: 1px solid #dbeafe;
+            transition: all 0.2s ease;
+        }
+        .skill-pill:hover {
+            background-color: var(--accent-blue);
+            color: #ffffff;
+            border-color: var(--accent-blue);
+        }
+
+        /* Certifications Banner */
+        .cert-card {
+            background: #ffffff;
+            border-left: 4px solid var(--accent-blue);
+            border-radius: 10px;
+            padding: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            transition: transform 0.2s ease;
+        }
+        .cert-card:hover {
+            transform: translateX(5px);
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 5px;
+            bottom: 5px;
+            width: 3px;
+            background: #cbd5e1;
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 35px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -28px;
+            top: 6px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background-color: var(--accent-blue);
+            border: 3px solid #ffffff;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+
+        /* Filter Buttons */
+        .btn-filter {
+            border-radius: 25px;
+            padding: 8px 22px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+        .btn-filter.active {
+            background-color: var(--accent-blue) !important;
+            color: #ffffff !important;
+            border-color: var(--accent-blue) !important;
+        }
+
+        /* Section Title Styling */
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .section-header h2 {
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 12px;
+        }
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-blue);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .contact-box {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#navbar" data-bs-offset="100">
+
+    <!-- NAVIGATION BAR -->
+    <nav id="navbar" class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand text-white" href="#"><i class="fa-solid fa-square-poll-vertical text-primary me-2"></i>JOBIN BABU</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navContent">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO / ABOUT SECTION (Centered with Candidate Image) -->
+    <section class="hero-section" id="about">
+        <div class="container">
+            <div class="row justify-content-center text-center">
+                <div class="col-lg-10 col-xl-8">
+                    
+                    <!-- Candidate Image Start -->
+                    <div class="mb-4">
+                        <img src="Jobinimage_3.jpg" 
+                             alt="Jobin Babu" 
+                             class="profile-img" 
+                             onerror="this.onerror=null; this.src='Jobinimage_2.jpg';">
+                    </div>
+                    <!-- Candidate Image End -->
+
+                    <div class="status-badge">
+                        <span class="status-pulse"></span> Open to IT Support & Infrastructure Roles
+                    </div>
+                    <h1 class="display-3 fw-bold mb-2">Jobin Babu</h1>
+                    <p class="fs-4 text-primary fw-medium mb-3">IT Support & Technical Support Specialist</p>
+                    <p class="lead opacity-75 mt-3 px-md-4">
+                        Hands-on Technical Support Engineer with experience troubleshooting hardware, software, networking, and system issues.Proven expertise in desktop support, Office 365, ticket handling, Windows & Linux server administration, and cloud operations.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3 justify-content-center mt-4">
+                        <a href="#contact" class="btn btn-primary btn-lg px-4"><i class="fa-solid fa-paper-plane me-2"></i>Get In Touch</a>
+                        <button class="btn btn-outline-light btn-lg px-4" onclick="copyEmail()"><i class="fa-solid fa-copy me-2"></i>Copy Email</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CERTIFICATIONS STRIP -->
+    <section class="py-4 bg-white border-bottom shadow-sm">
+        <div class="container">
+            <div class="row g-3 justify-content-center align-items-center">
+                <div class="col-12 text-center mb-1">
+                    <small class="text-uppercase fw-bold text-muted tracking-wider"><i class="fa-solid fa-certificate text-warning me-1"></i> Professional Certifications</small>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="cert-card text-center">
+                        <i class="fa-solid fa-cloud text-primary fa-lg mb-2"></i>
+                        <h6 class="mb-0 fw-bold">MCC Certification</h6>
+                        <small class="text-muted">Jetking</small>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="cert-card text-center">
+                        <i class="fa-solid fa-network-wired text-success fa-lg mb-2"></i>
+                        <h6 class="mb-0 fw-bold">CCNA (301)</h6>
+                        <small class="text-muted">Routing & Switching</small>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="cert-card text-center">
+                        <i class="fa-brands fa-redhat text-danger fa-lg mb-2"></i>
+                        <h6 class="mb-0 fw-bold">RHCSA Basics</h6>
+                        <small class="text-muted">Red Hat Enterprise Linux</small>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="cert-card text-center">
+                        <i class="fa-brands fa-microsoft text-info fa-lg mb-2"></i>
+                        <h6 class="mb-0 fw-bold">Office 365 Admin</h6>
+                        <small class="text-muted">Microsoft Cloud</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section class="py-5" id="skills">
+        <div class="container py-4">
+            <div class="section-header">
+                <h2>Technical Skill Set</h2>
+                <p class="text-muted mt-2">Comprehensive skills across IT Helpdesk, Networking, Systems, and Development.</p>
+            </div>
+
+            <!-- Interactive Skill Tabs -->
+            <ul class="nav nav-pills justify-content-center mb-4" id="skillTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active rounded-pill px-4" id="support-tab" data-bs-toggle="pill" data-bs-target="#support-content" type="button">IT Support</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link rounded-pill px-4" id="network-tab" data-bs-toggle="pill" data-bs-target="#network-content" type="button">Networking</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link rounded-pill px-4" id="systems-tab" data-bs-toggle="pill" data-bs-target="#systems-content" type="button">Systems & Cloud</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link rounded-pill px-4" id="dev-tab" data-bs-toggle="pill" data-bs-target="#dev-content" type="button">Tools & Coding</button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="skillTabsContent">
+                <div class="tab-pane fade show active" id="support-content">
+                    <div class="card card-custom p-4 text-center">
+                        <h5 class="fw-bold mb-3"><i class="fa-solid fa-headset text-primary me-2"></i>IT Support & Operations</h5>
+                        <div class="d-flex flex-wrap justify-content-center">
+                            <span class="skill-pill">Hardware & Software Troubleshooting</span>
+                            <span class="skill-pill">Desktop & Laptop Support</span>
+                            <span class="skill-pill">Customer Support</span>
+                            <span class="skill-pill">Helpdesk Operations</span>
+                            <span class="skill-pill">Ticket Handling & Resolution</span>
+                            <span class="skill-pill">Documentation & Data Management</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="network-content">
+                    <div class="card card-custom p-4 text-center">
+                        <h5 class="fw-bold mb-3"><i class="fa-solid fa-network-wired text-primary me-2"></i>Networking & Infrastructure</h5>
+                        <div class="d-flex flex-wrap justify-content-center">
+                            <span class="skill-pill">TCP/IP Configuration</span>
+                            <span class="skill-pill">Routing & Switching</span>
+                            <span class="skill-pill">DHCP & DNS Configuration</span>
+                            <span class="skill-pill">Wireless Network Management</span>
+                            <span class="skill-pill">IP Addressing & Subnetting</span>
+                            <span class="skill-pill">WAN Technologies</span>
+                            <span class="skill-pill">Cabling & Crimping</span>
+                            <span class="skill-pill">RIP / EIGRP / OSPF Protocols</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="systems-content">
+                    <div class="card card-custom p-4 text-center">
+                        <h5 class="fw-bold mb-3"><i class="fa-solid fa-server text-primary me-2"></i>Systems Administration & Cloud</h5>
+                        <div class="d-flex flex-wrap justify-content-center">
+                            <span class="skill-pill">Windows Installation & Admin</span>
+                            <span class="skill-pill">Linux Management (RHEL 8, 8.5, 9)</span>
+                            <span class="skill-pill">Office 365 Administration</span>
+                            <span class="skill-pill">Outlook Configuration</span>
+                            <span class="skill-pill">Active Directory Basics</span>
+                            <span class="skill-pill">Windows Server 2019</span>
+                            <span class="skill-pill">BIOS & Firmware Setup</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="dev-content">
+                    <div class="card card-custom p-4 text-center">
+                        <h5 class="fw-bold mb-3"><i class="fa-solid fa-code text-primary me-2"></i>Programming & Frameworks</h5>
+                        <div class="d-flex flex-wrap justify-content-center">
+                            <span class="skill-pill">Python Basics</span>
+                            <span class="skill-pill">Java</span>
+                            <span class="skill-pill">.NET Framework</span>
+                            <span class="skill-pill">Bootstrap CSS</span>
+                            <span class="skill-pill">Manual Testing & Debugging</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Soft Skills Row -->
+            <div class="row mt-4 g-4">
+                <div class="col-md-8">
+                    <div class="card card-custom p-4 h-100">
+                        <h6 class="fw-bold mb-3"><i class="fa-solid fa-brain text-primary me-2"></i>Professional & Behavioral Competencies</h6>
+                        <div class="d-flex flex-wrap">
+                            <span class="badge bg-light text-dark border p-2 me-2 mb-2"><i class="fa-solid fa-comments text-primary me-1"></i> Strong Communication</span>
+                            <span class="badge bg-light text-dark border p-2 me-2 mb-2"><i class="fa-solid fa-users text-primary me-1"></i> Team Collaboration</span>
+                            <span class="badge bg-light text-dark border p-2 me-2 mb-2"><i class="fa-solid fa-puzzle-piece text-primary me-1"></i> Problem Solving</span>
+                            <span class="badge bg-light text-dark border p-2 me-2 mb-2"><i class="fa-solid fa-clock text-primary me-1"></i> Time Management</span>
+                            <span class="badge bg-light text-dark border p-2 me-2 mb-2"><i class="fa-solid fa-triangle-exclamation text-primary me-1"></i> Risk Management</span>
+                            <span class="badge bg-light text-dark border p-2 me-2 mb-2"><i class="fa-solid fa-chart-line text-primary me-1"></i> Analytical Thinking</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-custom p-4 h-100">
+                        <h6 class="fw-bold mb-3"><i class="fa-solid fa-language text-primary me-2"></i>Languages</h6>
+                        <div class="d-flex flex-column gap-2">
+                            <div class="d-flex justify-content-between"><small>English</small><span class="badge bg-primary-subtle text-primary">Professional</span></div>
+                            <div class="d-flex justify-content-between"><small>Hindi</small><span class="badge bg-primary-subtle text-primary">Fluent</span></div>
+                            <div class="d-flex justify-content-between"><small>Marathi</small><span class="badge bg-primary-subtle text-primary">Fluent</span></div>
+                            <div class="d-flex justify-content-between"><small>Malayalam</small><span class="badge bg-primary-subtle text-primary">Native</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WORK EXPERIENCE SECTION -->
+    <section class="py-5 bg-white" id="experience">
+        <div class="container py-4">
+            <div class="section-header">
+                <h2>Professional Experience</h2>
+                <p class="text-muted mt-2">Career journey across IT Support, Technical Operations, and Software Development.</p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="timeline">
+
+                        <!-- Concentrix -->
+                        <div class="timeline-item">
+                            <div class="card card-custom p-4">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
+                                    <h5 class="fw-bold mb-0">Advisor I – Technical Support</h5>
+                                    <span class="badge bg-dark px-3 py-2">May 2025 – May 2026</span>
+                                </div>
+                                <p class="text-primary fw-semibold mb-3"><i class="fa-solid fa-building me-1"></i> Concentrix</p>
+                                <ul class="text-muted mb-0">
+                                    <li>Handled end-user technical issues related to hardware, software, and internet connectivity for US & Canada based customers.</li>
+                                    <li>Guided callers through systematic troubleshooting steps and basic system diagnostic checks.</li>
+                                    <li>Maintained excellent customer satisfaction scores while resolving issues within target SLA timelines.</li>
+                                    <li>Escalated unresolved or critical incidents to appropriate higher-tier technical teams.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- ActioHX -->
+                        <div class="timeline-item">
+                            <div class="card card-custom p-4">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
+                                    <h5 class="fw-bold mb-0">Technical Support Engineer</h5>
+                                    <span class="badge bg-dark px-3 py-2">June 2024 – April 2025</span>
+                                </div>
+                                <p class="text-primary fw-semibold mb-3"><i class="fa-solid fa-building me-1"></i> ActioHX Pvt. Ltd.</p>
+                                <ul class="text-muted mb-0">
+                                    <li>Executed technical troubleshooting, operational support, and system documentation tasks.</li>
+                                    <li>Helped internal and external users resolve system and application-related issues efficiently.</li>
+                                    <li>Maintained technical records, daily operational reports, and issue-tracking workflows.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Transform Tech -->
+                        <div class="timeline-item">
+                            <div class="card card-custom p-4">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
+                                    <h5 class="fw-bold mb-0">Software Developer & Manual Tester</h5>
+                                    <span class="badge bg-dark px-3 py-2">Dec 2021 – Jan 2025</span>
+                                </div>
+                                <p class="text-primary fw-semibold mb-3"><i class="fa-solid fa-building me-1"></i> Transform Technology Solutions LLC</p>
+                                <ul class="text-muted mb-0">
+                                    <li>Contributed to the development of the "Scholars Backpack" application using .NET Technologies.</li>
+                                    <li>Executed manual testing, debugging, bug logging, and issue tracking.</li>
+                                    <li>Assisted in validating new features and testing application functional integrity.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Codeft Intern -->
+                        <div class="timeline-item">
+                            <div class="card card-custom p-4">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
+                                    <h5 class="fw-bold mb-0">Technical Software Developer Intern</h5>
+                                    <span class="badge bg-dark px-3 py-2">Jan 2021 – June 2021</span>
+                                </div>
+                                <p class="text-primary fw-semibold mb-3"><i class="fa-solid fa-building me-1"></i> Codeft Technologies, Akurdi</p>
+                                <ul class="text-muted mb-0">
+                                    <li>Assisted with Java and Bootstrap-based frontend and backend development tasks.</li>
+                                    <li>Implemented responsive UI designs and assisted with basic application testing.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Pentagon Assembly Automation (New) -->
+                        <div class="timeline-item">
+                            <div class="card card-custom p-4">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
+                                    <h5 class="fw-bold mb-0">Store Assistant</h5>
+                                    <span class="badge bg-dark px-3 py-2">August 2017 – July 2018</span>
+                                </div>
+                                <p class="text-primary fw-semibold mb-3"><i class="fa-solid fa-building me-1"></i> Pentagon Assembly Automation</p>
+                                <ul class="text-muted mb-0">
+                                    <li>Managed inventory databases, stock monitoring, and hardware/material tracking operations.</li>
+                                    <li>Maintained purchase orders, delivery challans, and Goods Receipt Notes (GRN) with zero error rate.</li>
+                                    <li>Handled physical asset verification, record-keeping, and log audits to streamline store operations.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section class="py-5" id="projects">
+        <div class="container py-4">
+            <div class="section-header">
+                <h2>Featured Projects</h2>
+                <p class="text-muted mt-2">Filter through project portfolio by technology stack</p>
+            </div>
+
+            <!-- Interactive Category Filter Buttons -->
+            <div class="d-flex justify-content-center mb-4 gap-2 flex-wrap">
+                <button class="btn btn-outline-primary btn-filter active" onclick="filterProjects('all', this)">All Projects</button>
+                <button class="btn btn-outline-primary btn-filter" onclick="filterProjects('dotnet', this)">.NET</button>
+                <button class="btn btn-outline-primary btn-filter" onclick="filterProjects('java', this)">Java</button>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 project-card" data-category="dotnet">
+                    <div class="card card-custom h-100 p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div class="icon-box bg-primary-subtle text-primary p-3 rounded-3">
+                                <i class="fa-solid fa-graduation-cap fa-xl"></i>
+                            </div>
+                            <span class="badge bg-info text-dark px-3 py-2">.NET</span>
+                        </div>
+                        <h5 class="fw-bold">Scholars Backpack</h5>
+                        <p class="text-muted">Educational application developed using .NET Technologies designed for academic management and learning activities.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 project-card" data-category="dotnet">
+                    <div class="card card-custom h-100 p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div class="icon-box bg-primary-subtle text-primary p-3 rounded-3">
+                                <i class="fa-solid fa-piggy-bank fa-xl"></i>
+                            </div>
+                            <span class="badge bg-info text-dark px-3 py-2">Management</span>
+                        </div>
+                        <h5 class="fw-bold">BachatGat App</h5>
+                        <p class="text-muted">Group savings and record management application designed to track shared group contributions and financial history by using Java , Bootstrap, PHP and CSS.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 project-card" data-category="java">
+                    <div class="card card-custom h-100 p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div class="icon-box bg-warning-subtle text-warning p-3 rounded-3">
+                                <i class="fa-solid fa-book fa-xl"></i>
+                            </div>
+                            <span class="badge bg-warning text-dark px-3 py-2">Java</span>
+                        </div>
+                        <h5 class="fw-bold">Book Shop Management System</h5>
+                        <p class="text-muted">Java-based application providing full book shop inventory tracking, sales processing, and record management.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 project-card" data-category="java">
+                    <div class="card card-custom h-100 p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div class="icon-box bg-warning-subtle text-warning p-3 rounded-3">
+                                <i class="fa-solid fa-comments fa-xl"></i>
+                            </div>
+                            <span class="badge bg-warning text-dark px-3 py-2">Java / Web</span>
+                        </div>
+                        <h5 class="fw-bold">Student Feedback Management</h5>
+                        <p class="text-muted">Academic web system built for gathering, storing, and evaluating student feedback regarding courses and faculty.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDUCATION SECTION -->
+    <section class="py-5 bg-white" id="education">
+        <div class="container py-4">
+            <div class="section-header">
+                <h2>Education</h2>
+                <p class="text-muted mt-2">Academic qualifications in Computer Applications and Cloud Computing</p>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-4">
+                    <div class="card card-custom h-100 p-4 text-center">
+                        <i class="fa-solid fa-cloud-arrow-up fa-3x text-primary mb-3"></i>
+                        <h5 class="fw-bold">Master in Cloud Computing</h5>
+                        <p class="text-muted mb-1">Jetking Chinchwad</p>
+                        <span class="badge bg-primary-subtle text-primary mt-auto">Completed 2023</span>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-custom h-100 p-4 text-center">
+                        <i class="fa-solid fa-graduation-cap fa-3x text-primary mb-3"></i>
+                        <h5 class="fw-bold">MCA</h5>
+                        <p class="text-muted mb-1">Savitribai Phule Pune University (SPPU)</p>
+                        <span class="badge bg-primary-subtle text-primary mt-auto">Completed 2021</span>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-custom h-100 p-4 text-center">
+                        <i class="fa-solid fa-user-graduate fa-3x text-primary mb-3"></i>
+                        <h5 class="fw-bold">BCA</h5>
+                        <p class="text-muted mb-1">Savitribai Phule Pune University (SPPU)</p>
+                        <span class="badge bg-primary-subtle text-primary mt-auto">Completed 2018</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="py-5" id="contact">
+        <div class="container py-4">
+            <div class="section-header">
+                <h2>Get In Touch</h2>
+                <p class="text-muted mt-2">Available for full-time opportunities in Pune or remote setups</p>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-4">
+                    <div class="contact-box h-100">
+                        <i class="fa-solid fa-location-dot fa-2x text-primary mb-3"></i>
+                        <h6 class="fw-bold">Location</h6>
+                        <p class="text-muted mb-0">Pune, Maharashtra, India</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <a href="tel:+918308037587" class="text-decoration-none text-dark">
+                        <div class="contact-box h-100">
+                            <i class="fa-solid fa-phone fa-2x text-primary mb-3"></i>
+                            <h6 class="fw-bold">Phone Call</h6>
+                            <p class="text-muted mb-0">+91 8308037587</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="mailto:babujobin85@gmail.com" class="text-decoration-none text-dark">
+                        <div class="contact-box h-100">
+                            <i class="fa-solid fa-envelope fa-2x text-primary mb-3"></i>
+                            <h6 class="fw-bold">Email Direct</h6>
+                            <p class="text-muted mb-0">babujobin85@gmail.com</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-dark text-white text-center py-4">
+        <div class="container">
+            <p class="mb-0 text-secondary"><small>© 2026 Jobin Babu. Built with Bootstrap 5.</small></p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JavaScript Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom Interactive Scripts -->
+    <script>
+        // Project Filter Functionality
+        function filterProjects(category, btn) {
+            const projects = document.querySelectorAll('.project-card');
+            const buttons = document.querySelectorAll('.btn-filter');
+
+            buttons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            projects.forEach(project => {
+                if (category === 'all' || project.getAttribute('data-category') === category) {
+                    project.style.display = 'block';
+                } else {
+                    project.style.display = 'none';
+                }
+            });
+        }
+
+        // One-Click Copy Email Functionality for Recruiters
+        function copyEmail() {
+            const email = "babujobin85@gmail.com";
+            navigator.clipboard.writeText(email).then(() => {
+                alert("Email address copied to clipboard: " + email);
+            });
+        }
+    </script>
+</body>
+</html>
